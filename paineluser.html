@@ -1,0 +1,51 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Usuário - ZOO Operations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="painel-header">
+        <h1>ZOO <span>Operations</span></h1>
+        <button class="btn-logout">Sair</button>
+    </header>
+    <div class="user-info"> 
+        <img src="/Imagens/usuario-exemplo.png" alt="Foto do Usuário" class="user-photo"> <!--colocar para puxar de banco de dados-->
+        <span class="user-name">terra safari</span> <!--colocar para puxar de banco de dados-->
+    </div>
+
+    <main class="painel-main">
+
+        <section class="mapa-container">
+            <h2>Mapa do Zoológico</h2>
+            <div class="mapa">
+                <img src="/Imagens/mapa-exemplo.png" alt="Mapa do Zoológico">
+            </div>
+        </section>
+
+
+        <section class="rota-container">
+            <h2>Selecionar Rota</h2>
+            <select name="rotas" id="rotas">
+                <option value="">Selecione uma rota...</option>
+                <option value="rota1">Rota 1</option>
+                <option value="rota2">Rota 2</option>
+                <option value="rota3">Rota 3</option>
+            </select>
+        </section>
+
+        <section class="acoes-container">
+            <button class="btn-acoes">Cadastrar Rota</button>
+            <button class="btn-acoes">Cadastrar Desvio</button>
+            <button class="btn-acoes">Configurações</button>
+        </section>
+    </main>
+</body>
+
+
+
+</html>
+
+
+</html>
