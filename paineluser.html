@@ -7,12 +7,16 @@
 
 <body>
     <header class="painel-header">
-        <h1>ZOO <span>Operations</span></h1>
+        <h1 id="zoo">ZOO <span>Operations</span></h1>
         <button class="btn-logout">Sair</button>
     </header>
+      <svg class="rota" width="1%" height="100%" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+            <path id="pathRota" d="M-200 -00 C-90 -50, -100 0, -100 600" 
+                  stroke="black" stroke-width="3" fill="none" stroke-dasharray="20 10"/>
+        </svg>
     <div class="user-info"> 
         <img src="/Imagens/usuario-exemplo.png" alt="Foto do Usuário" class="user-photo"> <!--colocar para puxar de banco de dados-->
-        <span class="user-name">terra safari</span> <!--colocar para puxar de banco de dados-->
+        <span class="user-name">Terra Safari</span> <!--colocar para puxar de banco de dados-->
     </div>
 
     <main class="painel-main">
@@ -39,8 +43,11 @@
             <button class="btn-acoes">Cadastrar Rota</button>
             <button class="btn-acoes">Cadastrar Desvio</button>
             <button class="btn-acoes">Configurações</button>
+            <button class="btn-acoes">Confirmar</button>
         </section>
     </main>
+    
+    <script src="script.js"></script>
 </body>
 
 
