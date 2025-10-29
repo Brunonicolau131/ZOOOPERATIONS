@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Rota - ZOO Operations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <section class="hero">
+        <svg class="rota" width="1%" height="100%" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+            <path id="pathRota" d="M-200 1000 C300 100, 700 500, 250 -500" 
+                  stroke="black" stroke-width="3" fill="none" stroke-dasharray="20 10"/>
+        </svg>
+
+         <div class="login-box">
+            <div class="zoopin">
+                <h1 id="zoo">ROTAS</h1>
+                <img src="/Imagens/pin.png" alt="ping" class="pin">
+            </div>
+            <h2 id="operations">ZOO</h2>
+            <form>
+                <label for="nomeRota">Nome da Rota</label>
+                <input type="text" id="nomeRota" placeholder="Digite o nome da rota" required>
+
+                <label for="descricaoCarga">Descrição da Carga</label>
+                <input type="text" id="descricaoCarga" placeholder="O que será transportado" required>
+
+                <label for="veiculoUsado">Veículo Utilizado</label>
+                <select id="veiculoUsado" required>
+                    <option value="" disabled selected>Selecione o veículo</option>
+                    <option value="caminhao">Caminhão</option>
+                    <option value="carro">Carro</option>
+                    <option value="moto">Moto</option>
+                    <option value="van">Van</option>
+                </select>
+
+                <button type="submit">Cadastrar Rota</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

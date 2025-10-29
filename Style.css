@@ -55,6 +55,9 @@
   width: 100%;
   height: 100%;
   z-index: 1; 
+    pointer-events: none;
+
+
 }
 
 .rota path {
@@ -345,4 +348,75 @@ footer {
   font-size: 1.2em;
   font-weight: 600;
   color: #17252a;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    font-size: 16px;
+    color: #333;
+    outline: none;
+    transition: all 0.3s ease;
+    appearance: none; 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="10"><polygon points="0,0 14,0 7,10" fill="%23999"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px;
+}
+
+
+select:hover {
+    border-color: #888;
+}
+
+
+select:focus {
+    border-color: #000;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+
+select option {
+    padding: 10px;
+    background-color: #fff;
+    color: #333;
+}
+
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 20px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.checkbox-grid label {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    color: #333;
+    background-color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.checkbox-grid label:hover {
+    background-color: #f3f3f3;
+    border-color: #999;
+}
+
+.checkbox-grid input[type="checkbox"] {
+    margin-right: 8px;
+    transform: scale(1.2);
+    accent-color: #333;
 }
