@@ -11,13 +11,12 @@
         <button class="btn-logout">Sair</button>
     </header>
     <svg class="rota" class="ordem" width="1%" height="100%" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
-    <path id="pathRota" d="M-200 -00 C-90 -50, -100 0, -100 600" 
-          stroke="black" stroke-width="3" fill="none" stroke-dasharray="20 10"/>
-</svg>
+        <path id="pathRota" d="M-200 -00 C-90 -50, -100 0, -100 800" stroke="black" stroke-width="3" fill="none"
+            stroke-dasharray="20 10" />
+    </svg>
     <div class="user-info">
-        <img src="/Imagens/usuario-exemplo.png" alt="Foto do Usuário" class="user-photo">
-        <!--colocar para puxar de banco de dados-->
-        <span class="user-name">Terra Safari</span> <!--colocar para puxar de banco de dados-->
+        <img src="/Imagens/1.jpg" alt="Foto do Usuário" class="user-photo">
+        <span class="user-name">Terra Safari</span>
     </div>
 
     <main class="painel-main">
@@ -25,18 +24,64 @@
         <section class="mapa-container">
             <h2>Mapa do Zoológico</h2>
             <div class="mapa">
-                <img src="/Imagens/mapa-exemplo.png" alt="Mapa do Zoológico">
+                <img src="/Imagens/Mapazoo.jpg" alt="Mapa do Zoológico">
             </div>
+
+            <svg class="linha-rota" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <path id="rota1" d="M900 205, 1073 143" />
+            </svg>
+
+            <svg class="linha-rota" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <path id="rota2" d="M1115 190, 1095 270" />
+            </svg>
+
+            <svg class="linha-rota" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <path id="rota3" d="M890 233, 1040 315" />
+            </svg>
+
+            <svg class="linha-rota" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <path id="rota4" d="M860 370,  1040 370" />
+            </svg>
+
+            <svg class="linha-rota" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <path id="rota5" d="M860 385,  1060 470" />
+            </svg>
+
+
+            <svg class="linha-rota" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <path id="rota7" d="M840 250, 822 315" />
+            </svg>
+
+            <svg class="linha-rota" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <path id="rota8" d="M1095 440,  1102 410" />
+            </svg>
+
+            <svg class="linha-rota" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <path id="rota9" d="M835 420, 860 465" />
+            </svg>
+
+            <svg class="linha-rota" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <path id="rota10" d="M 630 207, 780 350"/>
+            </svg>
+
+            <svg class="linha-rota" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <path id="rota11" d="M 645 192, 785 200"/>
+            </svg>
+
+            <svg class="linha-rota" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+                <path id="rota12" d="M 428 178, 520 172"/>
+            </svg>
+
+            
+
         </section>
+
 
 
         <section class="rota-container">
             <h2>Selecionar Rota</h2>
             <select name="rotas" id="rotas">
                 <option value="">Selecione uma rota...</option>
-                <option value="rota1">Rota 1</option>
-                <option value="rota2">Rota 2</option>
-                <option value="rota3">Rota 3</option>
             </select>
         </section>
 
@@ -57,5 +102,3 @@
 
 
 </html>
-
-

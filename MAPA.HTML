@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar Rotas Interativas - ZOO Operations</title>
+  <style>
+    body {
+      background: #f4f4f4;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    .mapa-container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 20px auto;
+      position: relative;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      cursor: crosshair;
+      background: #ddd;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .linha {
+      stroke: red;
+      stroke-width: 4;
+      fill: none;
+      stroke-dasharray: 15 10;
+    }
+
+    .ponto {
+      fill: blue;
+      stroke: white;
+      stroke-width: 2;
+      r: 6;
+    }
+
+    .controle {
+      margin-top: 15px;
+    }
+
+    #coordenadas {
+      background: white;
+      padding: 10px;
+      margin: 20px auto;
+      width: 85%;
+      max-width: 800px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    #coordenadas h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .coordenada-item {
+      padding: 4px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    #codigoPath {
+      margin-top: 10px;
+      font-family: monospace;
+      background: #222;
+      color: #0f0;
+      padding: 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Mapa Interativo - ZOO Operations</h1>
+
+  <div class="mapa-container">
+    <svg id="mapa" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+      <image href="/Imagens/Mapazoo.jpg" width="1000" height="600" />
+
+      <path id="rotaDesenhada" class="linha" />
+    </svg>
+
+    <div class="controle">
+      <button id="limpar">Limpar</button>
+      <button id="salvar">Salvar Rota</button>
+    </div>
+  </div>
+
+  <div id="coordenadas">
+    <h3>Coordenadas da Rota</h3>
+    <div id="listaCoordenadas">Nenhum ponto adicionado ainda.</div>
+
+    <h3 style="margin-top:20px;">Código do Caminho SVG:</h3>
+    <div id="codigoPath">d=""</div>
+  </div>
+
+  <script>
+    const svg = document.getElementById('mapa');
+    const path = document.getElementById('rotaDesenhada');
+    const limpar = document.getElementById('limpar');
+    const salvar = document.getElementById('salvar');
+    const lista = document.getElementById('listaCoordenadas');
+    const codigoPath = document.getElementById('codigoPath');
+
+    let pontos = [];
+
+    svg.addEventListener('click', function (e) {
+      const pt = svg.createSVGPoint();
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      const svgPonto = pt.matrixTransform(svg.getScreenCTM().inverse());
+
+      pontos.push([svgPonto.x, svgPonto.y]);
+      atualizarRota();
+      atualizarLista();
+      atualizarCodigo();
+
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("cx", svgPonto.x);
+      circle.setAttribute("cy", svgPonto.y);
+      circle.setAttribute("r", "6");
+      circle.setAttribute("fill", "blue");
+      svg.appendChild(circle);
+    });
+
+    function atualizarRota() {
+      if (pontos.length < 2) return;
+      let d = `M ${pontos[0][0].toFixed(0)} ${pontos[0][1].toFixed(0)}`;
+      for (let i = 1; i < pontos.length; i++) {
+        d += `, ${pontos[i][0].toFixed(0)} ${pontos[i][1].toFixed(0)}`;
+      }
+      path.setAttribute("d", d);
+      atualizarCodigo();
+    }
+    function atualizarLista() {
+      if (pontos.length === 0) {
+        lista.textContent = "Nenhum ponto adicionado ainda.";
+        return;
+      }
+      lista.innerHTML = pontos
+        .map((p, i) => `<div class="coordenada-item">Ponto ${i + 1}: X=${p[0].toFixed(2)}, Y=${p[1].toFixed(2)}</div>`)
+        .join('');
+    }
+
+    function atualizarCodigo() {
+      const d = path.getAttribute('d') || "";
+      codigoPath.textContent = `d="${d}"`;
+    }
+
+    limpar.addEventListener('click', () => {
+      pontos = [];
+      path.setAttribute('d', '');
+      document.querySelectorAll('circle').forEach(c => c.remove());
+      atualizarLista();
+      atualizarCodigo();
+    });
+
+    salvar.addEventListener('click', () => {
+      const d = path.getAttribute('d');
+      if (!d) {
+        alert("Nenhuma rota desenhada ainda!");
+        return;
+      }
+      alert(`Rota salva!\n\n${codigoPath.textContent}`);
+    });
+  </script>
+
+</body>
+</html>

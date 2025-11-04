@@ -31,3 +31,9 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => zoo.classList.remove("treme"), 300);
     }, 3000); 
 });
+
+
+const botao = document.querySelector('.buttonentrar');
+  botao.addEventListener('click', () => {
+    window.location.href = 'login.html';
+  });

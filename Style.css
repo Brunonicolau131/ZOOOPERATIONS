@@ -420,3 +420,41 @@ select option {
     transform: scale(1.2);
     accent-color: #333;
 }
+
+
+.mapa-container {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .mapa-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* SVG sobre a imagem */
+    .linha-rota {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* evita bloquear cliques na imagem */
+    }
+
+    /* Estilo da linha */
+    .linha-rota path {
+      stroke: red;
+      stroke-width: 3;
+      fill: none;
+      stroke-dasharray: 15 10; /* tracejada */
+      transition: opacity 0.3s ease;
+    }
+
+    .linha-rota.hidden path {
+      opacity: 0; /* some suavemente */
+    }
