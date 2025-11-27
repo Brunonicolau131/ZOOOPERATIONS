@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cadastrar Mapa</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<button id="btnCadastrarMapa" class="btn-mapa-especial">Cadastrar Mapa</button>
+
+<!-- Modal -->
+<div id="modalMapa" class="modal">
+  <div class="modal-content">
+    <h2>Cadastrar Mapa</h2>
+    <form id="formMapa" action="salvarMapa.php" method="post" enctype="multipart/form-data">
+      <label>Nome do mapa</label>
+      <input type="text" name="nome" required>
+
+      <label>Imagem (jpg/png/svg)</label>
+      <input type="file" id="inputImagemMapa" name="imagem" accept="image/*" required>
+
+      <p>Clique na imagem para marcar pontos. Os pontos são salvos como porcentagem para manter coerência entre telas.</p>
+
+      <div id="areaClique" class="area-clique">
+        <img id="previewMapa" style="max-width:100%; display:none;">
+        <!-- pontos visuais serão inserados aqui -->
+      </div>
+
+      <input type="hidden" name="coordenadas" id="coordsInput">
+      <button type="submit" class="btn-salvar-mapa">Salvar Mapa</button>
+    </form>
+
+    <button class="btn-fechar">Fechar</button>
+  </div>
+</div>
+
+<script src="js/mapa.js"></script>
+</body>
+</html>

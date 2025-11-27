@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Usuário - ZOO Operations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <section class="hero">
+        <svg class="rota" width="1%" height="100%" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+            <path id="pathRota" d="M-200 500 C300 100, 700 500, 1250 100" stroke="black" stroke-width="3" fill="none"
+                stroke-dasharray="20 10" />
+        </svg>
+
+        <section>
+
+            <div class="login-box">
+                <div class="zoopin">
+                    <h1 id="zoo">ZOO </h1>
+                </div>
+                <h2 id="operations">Criar Usuário</h2>
+
+                <form action="criar_usuario.php" method="post">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" required>
+
+                    <label for="endereco">Endereço</label>
+                    <input type="text" id="endereco" name="endereco">
+
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" required>
+
+                    <label for="confirmar_senha">Confirmar Senha</label>
+                    <input type="password" id="confirmar_senha" name="confirmar_senha" required>
+
+                    <button type="submit">Cadastrar Usuário</button>
+                </form>
+
+
+                <a href="login.html" class="btn-voltar">Voltar ao Login</a>
+
+            </div>
+
+        </section>
+
+
+        <script src="script.js"></script>
+</body>
+
+</html>

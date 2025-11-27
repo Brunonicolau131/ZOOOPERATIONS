@@ -33,7 +33,8 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-const botao = document.querySelector('.buttonentrar');
-  botao.addEventListener('click', () => {
+const botao = document.getElementById("btnEntrar");
+botao.addEventListener("click", () => { 
     window.location.href = 'login.html';
   });
+
